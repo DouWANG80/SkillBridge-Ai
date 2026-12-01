@@ -49,14 +49,14 @@
 
 ## Deploying to GitHub & Vercel
 
-1. Push to GitHub:
+1. Repository URL: `https://github.com/DouWANG80/Synapsed-AI`
    ```bash
    git add .
-   git commit -m "Rename website to SYNAPSE AI"
+   git commit -m "Update SYNAPSE AI"
    git push origin main
    ```
 
-2. Go to [vercel.com/new](https://vercel.com/new) → import your GitHub repository.
+2. Go to [vercel.com/new](https://vercel.com/new) → import **`DouWANG80/Synapsed-AI`** (Vercel will assign `synapsed-ai.vercel.app`, or update an existing project's name/domain under **Settings → Domains**).
 3. Under **Environment Variables**, add:
    - **Name**: `GEMINI_API_KEY`
    - **Value**: your Gemini API key
