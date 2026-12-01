@@ -271,7 +271,7 @@ export default function QuizView({
         <div className="glass-card rounded-3xl p-8 space-y-4">
           <p className="text-sm font-semibold text-emerald-200 flex items-center gap-2">
             <Loader2 className="h-4 w-4 animate-spin" />
-            LearnPulse AI is crafting {questionCount} {difficulty} questions on{" "}
+            SYNAPSE AI is crafting {questionCount} {difficulty} questions on{" "}
             {topic}...
           </p>
           <div className="space-y-3">

@@ -354,7 +354,7 @@ export default function ProfileAnalysisView({
                 </div>
                 <div>
                   <h2 className="text-base font-bold text-white">
-                    LearnPulse AI is benchmarking your profile...
+                    SYNAPSE AI is benchmarking your profile...
                   </h2>
                   <p className="text-xs text-zinc-400">
                     Comparing your {profile.currentSkills.length} skills against{" "}

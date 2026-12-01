@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "LearnPulse AI | Real-Time Skill Diagnostics & Career Mastery",
+  title: "SYNAPSE AI | Real-Time Skill Diagnostics & Career Mastery",
   description:
     "Diagnose skill gaps with Google Gemini, forge a personalized 30-day roadmap, and master concepts with adaptive AI quizzes and free video courses.",
 };

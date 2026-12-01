@@ -48,7 +48,7 @@ export async function POST(request) {
       );
     }
 
-    const prompt = `You are a technical educator creating a diagnostic assessment for LearnPulse AI.
+    const prompt = `You are a technical educator creating a diagnostic assessment for SYNAPSE AI.
 Generate ${count} high-quality, practical multiple-choice questions on the topic: "${topic}".
 
 Difficulty: ${difficulty}

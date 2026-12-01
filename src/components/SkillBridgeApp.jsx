@@ -280,7 +280,7 @@ export default function SkillBridgeApp() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="glass-card rounded-2xl px-6 py-4 font-mono text-xs text-zinc-300">
-          Loading LearnPulse AI...
+          Loading SYNAPSE AI...
         </div>
       </div>
     );
@@ -374,7 +374,7 @@ export default function SkillBridgeApp() {
       </main>
 
       <footer className="border-t border-white/10 bg-[#09090b]/80 py-4 text-center text-xs text-zinc-500">
-        LearnPulse AI • Education & Skill Development Hackathon • Built with Next.js, Tailwind CSS & Google Gemini
+        SYNAPSE AI • Education & Skill Development Hackathon • Built with Next.js, Tailwind CSS & Google Gemini
       </footer>
 
       <ApiSetupModal

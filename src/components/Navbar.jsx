@@ -54,7 +54,7 @@ export default function Navbar({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-base font-bold tracking-tight text-white">
-                  LearnPulse
+                  SYNAPSE
                 </span>
                 <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-300 border border-amber-400/30">
                   AI

@@ -85,7 +85,7 @@ export default function AuthPortal({ apiHealth, onAuthenticated, onOpenApiModal 
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-base font-bold tracking-tight text-white">
-                  LearnPulse
+                  SYNAPSE
                 </span>
                 <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-300 border border-amber-400/30">
                   AI
@@ -128,9 +128,9 @@ export default function AuthPortal({ apiHealth, onAuthenticated, onOpenApiModal 
 
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
-                Measure your{" "}
+                Accelerate your{" "}
                 <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">
-                  learning pulse
+                  skill trajectory
                 </span>
                 . Master what matters.
               </h1>
@@ -208,7 +208,7 @@ export default function AuthPortal({ apiHealth, onAuthenticated, onOpenApiModal 
 
               <div className="relative space-y-1">
                 <h2 className="text-xl font-bold text-white">
-                  {mode === "login" ? "Access Student Portal" : "Create LearnPulse Account"}
+                  {mode === "login" ? "Access Student Portal" : "Create SYNAPSE Account"}
                 </h2>
                 <p className="text-xs text-zinc-400">
                   {mode === "login"
@@ -334,7 +334,7 @@ export default function AuthPortal({ apiHealth, onAuthenticated, onOpenApiModal 
                   className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-5 py-3 text-sm font-bold text-zinc-950 shadow-lg shadow-emerald-500/20 hover:opacity-95 transition-opacity cursor-pointer"
                 >
                   <span>
-                    {mode === "login" ? "Sign In to LearnPulse" : "Create Account & Enter"}
+                    {mode === "login" ? "Sign In to SYNAPSE AI" : "Create Account & Enter"}
                   </span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -367,7 +367,7 @@ export default function AuthPortal({ apiHealth, onAuthenticated, onOpenApiModal 
       </main>
 
       <footer className="border-t border-white/10 bg-[#09090b]/80 py-4 text-center text-xs text-zinc-500">
-        LearnPulse AI • Education & Skill Development Hackathon • Next.js + Google Gemini
+        SYNAPSE AI • Education & Skill Development Hackathon • Next.js + Google Gemini
       </footer>
     </div>
   );

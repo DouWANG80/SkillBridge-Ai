@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Pure SVG animated Obsidian Emerald & Amber charts for LearnPulse AI.
+ * Pure SVG animated Obsidian Emerald & Amber charts for SYNAPSE AI.
  */
 
 export function ReadinessRing({ score = 0, size = 140, label = "Pulse" }) {

@@ -71,7 +71,7 @@ export default function ApiSetupModal({
             <p className="mt-1 text-xs text-zinc-300 leading-relaxed">
               {isConnected
                 ? `Active model: ${apiHealth?.model || "gemini-3.6-flash"}. Your key stays strictly in .env.local / server environment variables and is never sent to the browser.`
-                : "LearnPulse AI never uses fake AI responses. Add your Gemini API key below so real diagnostics, roadmaps, and quizzes run."}
+                : "SYNAPSE AI never uses fake AI responses. Add your Gemini API key below so real diagnostics, roadmaps, and quizzes run."}
             </p>
           </div>
         </div>

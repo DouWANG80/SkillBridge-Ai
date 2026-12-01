@@ -128,7 +128,7 @@ export default function RoadmapView({
         <div className="glass-card rounded-3xl p-8 space-y-4">
           <p className="text-sm font-semibold text-emerald-200 flex items-center gap-2">
             <Loader2 className="h-4 w-4 animate-spin" />
-            LearnPulse AI is structuring 30 daily milestones around your{" "}
+            SYNAPSE AI is structuring 30 daily milestones around your{" "}
             {analysis?.missingSkills?.length
               ? `${analysis.missingSkills.length} identified skill gaps`
               : "target career goal"}

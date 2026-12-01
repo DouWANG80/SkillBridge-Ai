@@ -1,11 +1,11 @@
-# LearnPulse AI
+# SYNAPSE AI
 
-**LearnPulse AI** is an Obsidian-themed, AI-powered career diagnostics and learning sprint platform built for Education & Skill Development. It helps students sign in to their personal learning portal, diagnose skill gaps against their target career role, follow a personalized 30-day sprint roadmap, watch free video courses, and master weak concepts through Gemini-evaluated quizzes.
+**SYNAPSE AI** is an Obsidian-themed, AI-powered career diagnostics and learning sprint platform built for Education & Skill Development. It helps students sign in to their personal learning portal, diagnose skill gaps against their target career role, follow a personalized 30-day sprint roadmap, watch free video courses, and master weak concepts through Gemini-evaluated quizzes.
 
 ## Features
 
 1. **Student Login & Portal Dashboard (`AuthPortal`)**:
-   - Sign in, create a student account, or launch a 1-click **Demo Student Login** (`demo@learnpulse.ai` / `demo1234`).
+   - Sign in, create a student account, or launch a 1-click **Demo Student Login** (`demo@synapse.ai` / `demo1234`).
    - Isolates each student's profile, Gemini diagnostics, sprint progress, and quiz history in `localStorage`.
 2. **Student Profile & Real Gemini Skill Diagnostics (`/api/analyze-skills`)**:
    - Log your current skills, target career goal, experience level, and daily study hours.
@@ -52,7 +52,7 @@
 1. Push to GitHub:
    ```bash
    git add .
-   git commit -m "Rebrand to LearnPulse AI with Obsidian Emerald bento UI"
+   git commit -m "Rename website to SYNAPSE AI"
    git push origin main
    ```
 

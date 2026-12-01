@@ -105,7 +105,7 @@ export default function DashboardView({
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                LearnPulse Telemetry
+                SYNAPSE Telemetry
               </div>
               {session && (
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-zinc-900/90 px-3 py-1 text-xs font-medium text-zinc-200">
