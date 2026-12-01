@@ -13,6 +13,7 @@ import {
   BookOpen,
   Search,
 } from "lucide-react";
+import { FreeCoursePills } from "./FreeCourseLinks";
 
 const WEEK_FILTERS = [
   { id: "all", label: "All 30 Days" },
@@ -304,6 +305,16 @@ export default function RoadmapView({
                           <span>{dayItem.resourceHint}</span>
                         </div>
                       )}
+
+                      <div className="space-y-1">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                          Free Video & Course
+                        </p>
+                        <FreeCoursePills
+                          topic={dayItem.focusSkill || dayItem.title}
+                          limit={1}
+                        />
+                      </div>
                     </div>
 
                     <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10">

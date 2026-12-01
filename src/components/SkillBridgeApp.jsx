@@ -228,9 +228,16 @@ export default function SkillBridgeApp() {
     }));
   };
 
+  const handleSelectTab = (tabId) => {
+    setActiveTab(tabId);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const handleStartTargetedQuiz = (topicName) => {
     setTargetedQuizTopic(topicName);
-    setActiveTab("quiz");
+    handleSelectTab("quiz");
   };
 
   const handleAuthenticated = (nextSession) => {
@@ -302,7 +309,7 @@ export default function SkillBridgeApp() {
     <div className="min-h-screen flex flex-col">
       <Navbar
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
         apiHealth={apiHealth}
         onOpenApiModal={() => setIsApiModalOpen(true)}
         onResetAll={handleResetAll}
@@ -311,57 +318,59 @@ export default function SkillBridgeApp() {
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        {activeTab === "dashboard" && (
-          <DashboardView
-            appState={appState}
-            apiHealth={apiHealth}
-            session={session}
-            onNavigate={setActiveTab}
-            onStartTargetedQuiz={handleStartTargetedQuiz}
-            onOpenApiModal={() => setIsApiModalOpen(true)}
-            onLogout={handleLogout}
-          />
-        )}
+        <div key={activeTab} className="animate-fade-in">
+          {activeTab === "dashboard" && (
+            <DashboardView
+              appState={appState}
+              apiHealth={apiHealth}
+              session={session}
+              onNavigate={handleSelectTab}
+              onStartTargetedQuiz={handleStartTargetedQuiz}
+              onOpenApiModal={() => setIsApiModalOpen(true)}
+              onLogout={handleLogout}
+            />
+          )}
 
-        {activeTab === "profile" && (
-          <ProfileAnalysisView
-            profile={appState.profile}
-            analysis={appState.analysis}
-            onUpdateProfile={handleUpdateProfile}
-            onRunAnalysis={handleRunAnalysis}
-            isAnalyzing={isAnalyzing}
-            analysisError={analysisError}
-            onGoToRoadmap={() => setActiveTab("roadmap")}
-            onStartTargetedQuiz={handleStartTargetedQuiz}
-          />
-        )}
+          {activeTab === "profile" && (
+            <ProfileAnalysisView
+              profile={appState.profile}
+              analysis={appState.analysis}
+              onUpdateProfile={handleUpdateProfile}
+              onRunAnalysis={handleRunAnalysis}
+              isAnalyzing={isAnalyzing}
+              analysisError={analysisError}
+              onGoToRoadmap={() => handleSelectTab("roadmap")}
+              onStartTargetedQuiz={handleStartTargetedQuiz}
+            />
+          )}
 
-        {activeTab === "roadmap" && (
-          <RoadmapView
-            profile={appState.profile}
-            analysis={appState.analysis}
-            roadmap={appState.roadmap}
-            isGenerating={isGeneratingRoadmap}
-            roadmapError={roadmapError}
-            onGenerateRoadmap={handleGenerateRoadmap}
-            onToggleDayComplete={handleToggleDayComplete}
-            onToggleTaskComplete={handleToggleTaskComplete}
-            onStartTargetedQuiz={handleStartTargetedQuiz}
-            onGoToProfile={() => setActiveTab("profile")}
-          />
-        )}
+          {activeTab === "roadmap" && (
+            <RoadmapView
+              profile={appState.profile}
+              analysis={appState.analysis}
+              roadmap={appState.roadmap}
+              isGenerating={isGeneratingRoadmap}
+              roadmapError={roadmapError}
+              onGenerateRoadmap={handleGenerateRoadmap}
+              onToggleDayComplete={handleToggleDayComplete}
+              onToggleTaskComplete={handleToggleTaskComplete}
+              onStartTargetedQuiz={handleStartTargetedQuiz}
+              onGoToProfile={() => handleSelectTab("profile")}
+            />
+          )}
 
-        {activeTab === "quiz" && (
-          <QuizView
-            key={targetedQuizTopic || "default-quiz"}
-            profile={appState.profile}
-            analysis={appState.analysis}
-            roadmap={appState.roadmap}
-            quizHistory={appState.quizHistory}
-            initialTopic={targetedQuizTopic}
-            onSaveQuizResult={handleSaveQuizResult}
-          />
-        )}
+          {activeTab === "quiz" && (
+            <QuizView
+              key={targetedQuizTopic || "default-quiz"}
+              profile={appState.profile}
+              analysis={appState.analysis}
+              roadmap={appState.roadmap}
+              quizHistory={appState.quizHistory}
+              initialTopic={targetedQuizTopic}
+              onSaveQuizResult={handleSaveQuizResult}
+            />
+          )}
+        </div>
       </main>
 
       <footer className="border-t border-white/10 bg-[#060918]/70 py-4 text-center text-xs text-slate-400">

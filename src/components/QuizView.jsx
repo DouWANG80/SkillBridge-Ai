@@ -12,7 +12,9 @@ import {
   RotateCcw,
   History,
   Lightbulb,
+  PlayCircle,
 } from "lucide-react";
+import { FreeCoursePills } from "./FreeCourseLinks";
 
 export default function QuizView({
   profile,
@@ -240,6 +242,24 @@ export default function QuizView({
             </button>
           ))}
         </div>
+
+        {/* Free Video Prep for the active topic */}
+        <div className="rounded-2xl border border-white/10 bg-[#060918]/65 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 text-xs text-slate-300">
+            <PlayCircle className="h-4 w-4 shrink-0 text-cyan-400" />
+            <span>
+              Want a quick refresher on{" "}
+              <span className="font-semibold text-white">
+                {topic.trim() || suggestedTopics[0] || "this topic"}
+              </span>
+              ?
+            </span>
+          </div>
+          <FreeCoursePills
+            topic={topic.trim() || suggestedTopics[0] || "Web Development"}
+            limit={2}
+          />
+        </div>
       </section>
 
       {error && (
@@ -451,6 +471,17 @@ export default function QuizView({
                         <p className="mt-1.5 text-cyan-300 font-medium">
                           Tip: {item.studyTip}
                         </p>
+                      )}
+                      {!item.isCorrect && (
+                        <div className="mt-2.5 pt-2 border-t border-white/10 space-y-1">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                            Watch Free Video to Fix This Gap
+                          </p>
+                          <FreeCoursePills
+                            topic={`${activeQuiz?.topic || ""} ${item.question || ""}`}
+                            limit={2}
+                          />
+                        </div>
                       )}
                     </div>
                   </div>

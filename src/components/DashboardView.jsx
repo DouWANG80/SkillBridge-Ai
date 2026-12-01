@@ -13,7 +13,10 @@ import {
   AlertCircle,
   ShieldCheck,
   LogOut,
+  PlayCircle,
+  ExternalLink,
 } from "lucide-react";
+import { getCoursesForSkills } from "@/lib/freeCourses";
 import {
   QuizTrendChart,
   ReadinessRing,
@@ -58,6 +61,15 @@ export default function DashboardView({
   const completedSet = new Set(roadmap?.completedDays || []);
   const nextRoadmapDay = roadmap?.days?.find((d) => !completedSet.has(d.day));
   const topMissingSkill = analysis?.missingSkills?.[0];
+
+  const recommendedCourses = getCoursesForSkills(
+    [
+      ...(analysis?.missingSkills || []),
+      ...(analysis?.weaknesses || []),
+      ...profile.currentSkills,
+    ],
+    6
+  );
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -430,6 +442,66 @@ export default function DashboardView({
               </p>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Recommended Free Video Courses */}
+      <section className="glass-card rounded-2xl p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-semibold text-white flex items-center gap-2">
+              <PlayCircle className="h-4 w-4 text-cyan-400" />
+              Free Video Courses & Interactive Tracks
+            </h2>
+            <p className="text-xs text-slate-400 mt-0.5">
+              {analysis?.missingSkills?.length
+                ? "Matched directly to your Gemini-detected skill gaps"
+                : "Curated free video courses to kickstart your prep"}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate("quiz")}
+            className="self-start sm:self-auto text-xs font-medium text-cyan-300 hover:text-cyan-200 cursor-pointer"
+          >
+            Test yourself after watching →
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {recommendedCourses.map((course) => (
+            <a
+              key={course.url}
+              href={course.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-2xl border border-white/10 bg-white/[0.03] p-4 flex flex-col justify-between gap-3 hover:border-cyan-400/40 hover:bg-cyan-500/[0.06] transition-all"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-md border border-purple-400/30 bg-purple-500/15 px-2 py-0.5 text-[10px] font-semibold text-purple-200">
+                    {course.format}
+                  </span>
+                  <span className="text-[11px] text-slate-400">
+                    {course.duration}
+                  </span>
+                </div>
+                <p className="text-sm font-semibold text-white group-hover:text-cyan-200 transition-colors">
+                  {course.title}
+                </p>
+                <p className="text-xs text-slate-400">{course.provider}</p>
+              </div>
+              <div className="flex items-center justify-between text-[11px] pt-2 border-t border-white/10">
+                <span className="text-cyan-300/90 truncate max-w-[160px]">
+                  Skill: {course.matchedSkill}
+                </span>
+                <span className="inline-flex items-center gap-1 font-semibold text-cyan-300">
+                  Watch Free
+                  <ExternalLink className="h-3 w-3" />
+                </span>
+              </div>
+            </a>
+          ))}
         </div>
       </section>
     </div>

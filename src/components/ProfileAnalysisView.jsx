@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { SAMPLE_STUDENT_PROFILE } from "@/lib/storage";
 import { ReadinessRing } from "./Charts";
+import { FreeCoursePills } from "./FreeCourseLinks";
 
 const QUICK_SKILLS = [
   "HTML",
@@ -443,6 +444,12 @@ export default function ProfileAnalysisView({
                             {item.detail}
                           </p>
                         )}
+                        <div className="mt-2.5">
+                          <FreeCoursePills
+                            topic={item.skill || String(item)}
+                            limit={1}
+                          />
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -478,6 +485,12 @@ export default function ProfileAnalysisView({
                             {item.detail}
                           </p>
                         )}
+                        <div className="mt-2.5">
+                          <FreeCoursePills
+                            topic={item.skill || String(item)}
+                            limit={1}
+                          />
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -518,13 +531,21 @@ export default function ProfileAnalysisView({
                             {gap.reason}
                           </p>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => onStartTargetedQuiz(gap.skill)}
-                          className="self-start rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold text-cyan-200 hover:bg-cyan-500/20 transition-colors cursor-pointer"
-                        >
-                          Practice with AI Quiz →
-                        </button>
+                        <div className="space-y-2">
+                          <div className="space-y-1">
+                            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                              Free Video Courses
+                            </p>
+                            <FreeCoursePills topic={gap.skill} limit={2} />
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => onStartTargetedQuiz(gap.skill)}
+                            className="self-start rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold text-cyan-200 hover:bg-cyan-500/20 transition-colors cursor-pointer"
+                          >
+                            Practice with AI Quiz →
+                          </button>
+                        </div>
                       </div>
                     );
                   })}

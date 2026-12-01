@@ -16,7 +16,9 @@
 4. **AI Quiz Lab & Mistake Mentor (`/api/quiz/generate`, `/api/quiz/evaluate`)**:
    - Generates fresh multiple-choice questions tailored to your gap skills or any custom topic.
    - Evaluates your answers with Gemini and explains *why* mistakes happened along with study tips.
-5. **Progress Dashboard**:
+5. **Free Video Courses & Interactive Resources (`src/lib/freeCourses.js`)**:
+   - Pairs every missing skill, roadmap day, quiz topic, and incorrect quiz answer with verified free video courses and interactive tracks (Harvard CS50, freeCodeCamp, Next.js Learn, React Learn, Kaggle, SQLBolt).
+6. **Progress Dashboard**:
    - Displays readiness gauge, competency radar chart, quiz score trends, weekly execution bars, and dynamic next-step recommendations.
 
 ## Tech Stack
