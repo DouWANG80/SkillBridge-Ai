@@ -57,3 +57,4 @@
    - **Name**: `GEMINI_API_KEY`
    - **Value**: your Gemini API key
 4. Click **Deploy**. Vercel builds and hosts both the Next.js frontend and `/api/*` backend routes automatically.
+# SkillBridge-Ai
