@@ -43,12 +43,14 @@ const CAREER_PRESETS = [
 export default function ProfileAnalysisView({
   profile,
   analysis,
+  favorites = [],
   onUpdateProfile,
   onRunAnalysis,
   isAnalyzing,
   analysisError,
   onGoToRoadmap,
   onStartTargetedQuiz,
+  onToggleFavorite,
 }) {
   const [skillInput, setSkillInput] = useState("");
 
@@ -476,10 +478,15 @@ export default function ProfileAnalysisView({
                             {item.detail}
                           </p>
                         )}
-                        <div className="mt-2.5">
+                        <div className="mt-2.5 space-y-1">
+                          <p className="font-mono text-[9px] uppercase tracking-wider text-zinc-400">
+                            Free Video & Study Notes
+                          </p>
                           <FreeCoursePills
                             topic={item.skill || String(item)}
-                            limit={1}
+                            limit={2}
+                            favorites={favorites}
+                            onToggleFavorite={onToggleFavorite}
                           />
                         </div>
                       </div>
@@ -491,7 +498,7 @@ export default function ProfileAnalysisView({
               {/* Missing Skills */}
               <div className="glass-card rounded-2xl p-5 space-y-3">
                 <h3 className="text-sm font-semibold text-emerald-300">
-                  Missing Skills & Free Video Courses
+                  Missing Skills • Direct Free Videos & Study Notes
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {(analysis.missingSkills || []).map((gap, idx) => {
@@ -525,9 +532,14 @@ export default function ProfileAnalysisView({
                         <div className="space-y-2">
                           <div className="space-y-1">
                             <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-                              Free Video Courses
+                              Free Video & Study Notes
                             </p>
-                            <FreeCoursePills topic={gap.skill} limit={2} />
+                            <FreeCoursePills
+                              topic={gap.skill}
+                              limit={2}
+                              favorites={favorites}
+                              onToggleFavorite={onToggleFavorite}
+                            />
                           </div>
                           <button
                             type="button"

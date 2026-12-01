@@ -117,8 +117,25 @@ export default function AuthPortal({ apiHealth, onAuthenticated, onOpenApiModal 
       </header>
 
       {/* Main Split Bento Portal */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex items-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full items-center animate-fade-in">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex flex-col justify-center gap-6">
+        {/* Animated Feature Banner */}
+        <div className="animated-banner banner-sheen relative overflow-hidden rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 animate-fade-in">
+          <div className="flex items-center gap-2.5 text-xs text-zinc-200">
+            <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+            <span className="font-mono font-semibold uppercase tracking-wider text-emerald-300">
+              SYNAPSE AI v2
+            </span>
+            <span className="text-zinc-400 hidden sm:inline">•</span>
+            <span className="text-zinc-300">
+              Gemini Skill Diagnostics + 30-Day Sprint + Free Video Courses & Notes
+            </span>
+          </div>
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-300">
+            LIVE WORKSPACE
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full items-center animate-stagger-1">
           {/* Left Hero & Bento Preview */}
           <section className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">

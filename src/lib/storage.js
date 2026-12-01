@@ -37,6 +37,10 @@ export const INITIAL_STATE = {
   analysis: null, // Populated only by /api/analyze-skills
   roadmap: null, // Populated only by /api/generate-roadmap
   quizHistory: [], // Populated only by /api/quiz/generate + /api/quiz/evaluate
+  favorites: [], // Saved courses, videos, and study notes
+  preferences: {
+    learningFormat: "both", // "both" | "video" | "notes"
+  },
   lastUpdated: null,
 };
 
@@ -215,6 +219,27 @@ export function loginDemoAccount() {
   return session;
 }
 
+export function updateSessionProfile({ name, role }) {
+  const current = getCurrentSession();
+  if (!current) return null;
+  const updated = {
+    ...current,
+    name: String(name || current.name).trim() || current.name,
+    role: String(role || current.role).trim() || current.role,
+  };
+  saveSession(updated);
+
+  if (!current.isDemo) {
+    const accounts = readAccounts().map((acc) =>
+      acc.email === current.email
+        ? { ...acc, name: updated.name, role: updated.role }
+        : acc
+    );
+    writeAccounts(accounts);
+  }
+  return updated;
+}
+
 export function loadAppState(userEmail) {
   if (typeof window === "undefined") return INITIAL_STATE;
   try {
@@ -232,6 +257,11 @@ export function loadAppState(userEmail) {
           : [],
       },
       quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+      favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+      preferences: {
+        ...INITIAL_STATE.preferences,
+        ...(parsed.preferences || {}),
+      },
     };
   } catch {
     return INITIAL_STATE;

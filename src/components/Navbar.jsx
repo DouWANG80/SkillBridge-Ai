@@ -1,16 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import {
   Activity,
   LayoutGrid,
   ScanSearch,
   CalendarRange,
   Sparkles,
+  BookOpen,
   KeyRound,
-  RotateCcw,
   CheckCircle2,
   AlertTriangle,
   LogOut,
+  Heart,
+  Settings,
+  ChevronDown,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -18,6 +22,7 @@ const NAV_ITEMS = [
   { id: "profile", label: "Diagnostics", icon: ScanSearch },
   { id: "roadmap", label: "30-Day Sprint", icon: CalendarRange },
   { id: "quiz", label: "Quiz Lab", icon: Sparkles },
+  { id: "courses", label: "Courses & Notes", icon: BookOpen },
 ];
 
 export default function Navbar({
@@ -25,12 +30,17 @@ export default function Navbar({
   onSelectTab,
   apiHealth,
   onOpenApiModal,
-  onResetAll,
+  onOpenSettings,
+  onOpenFavorites,
+  favoritesCount = 0,
+  readinessScore = null,
   session,
   onLogout,
 }) {
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+
   const isConnected = apiHealth?.configured === true;
-  const initials = (session?.name || "L")
+  const initials = (session?.name || "S")
     .split(/\s+/)
     .map((part) => part[0])
     .join("")
@@ -69,7 +79,7 @@ export default function Navbar({
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-1 rounded-xl bg-zinc-900/90 p-1 border border-white/10"
+            className="hidden lg:flex items-center gap-1 rounded-xl bg-zinc-900/90 p-1 border border-white/10"
           >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -79,7 +89,7 @@ export default function Navbar({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectTab(item.id)}
-                  className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                     isActive
                       ? "bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shadow-sm"
                       : "text-zinc-400 hover:text-white hover:bg-white/[0.05] border border-transparent"
@@ -92,8 +102,8 @@ export default function Navbar({
             })}
           </nav>
 
-          {/* Status & Actions */}
-          <div className="flex items-center gap-2">
+          {/* Status & Profile Hover Index */}
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={onOpenApiModal}
@@ -122,52 +132,163 @@ export default function Navbar({
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={onResetAll}
-              title="Reset saved local progress"
-              className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:bg-white/[0.09] hover:text-white transition-colors cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden xl:inline">Reset</span>
-            </button>
-
             {session && (
-              <div className="flex items-center gap-1.5 pl-1.5 border-l border-white/10">
-                <div
-                  title={`${session.name} (${session.email})`}
-                  className="hidden sm:flex items-center gap-2 rounded-lg border border-white/10 bg-zinc-900/90 px-2.5 py-1 text-xs"
-                >
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-amber-400 text-[10px] font-bold text-zinc-950">
-                    {initials}
-                  </span>
-                  <span className="max-w-[90px] truncate font-medium text-zinc-200">
-                    {session.name.split(" ")[0]}
-                  </span>
-                  {session.isDemo && (
-                    <span className="rounded bg-amber-500/20 px-1 py-0.5 font-mono text-[9px] font-semibold uppercase text-amber-200">
-                      Demo
-                    </span>
-                  )}
-                </div>
+              <div
+                className="relative"
+                onMouseEnter={() => setProfileMenuOpen(true)}
+                onMouseLeave={() => setProfileMenuOpen(false)}
+              >
                 <button
                   type="button"
-                  onClick={onLogout}
-                  title="Sign out"
-                  className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-rose-400/40 hover:bg-rose-500/15 hover:text-rose-200 transition-colors cursor-pointer"
+                  onClick={() => setProfileMenuOpen((prev) => !prev)}
+                  aria-expanded={profileMenuOpen}
+                  aria-haspopup="menu"
+                  className="flex items-center gap-2 rounded-xl border border-white/15 bg-zinc-900/95 px-2.5 py-1.5 text-xs hover:border-emerald-400/45 transition-all cursor-pointer"
                 >
-                  <LogOut className="h-3.5 w-3.5" />
-                  <span className="hidden lg:inline">Sign Out</span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-amber-400 text-[10px] font-bold text-zinc-950">
+                    {initials}
+                  </span>
+                  <div className="hidden sm:flex flex-col items-start leading-tight">
+                    <span className="max-w-[96px] truncate font-semibold text-white">
+                      {session.name.split(" ")[0]}
+                    </span>
+                    <span className="font-mono text-[9px] text-zinc-400">
+                      {session.isDemo ? "DEMO" : "PROFILE"}
+                    </span>
+                  </div>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 text-zinc-400 transition-transform duration-200 ${
+                      profileMenuOpen ? "rotate-180 text-emerald-300" : ""
+                    }`}
+                  />
                 </button>
+
+                {/* Hover & Click Profile Index Dropdown */}
+                {profileMenuOpen && (
+                  <div className="absolute right-0 top-full pt-2 w-64 z-50">
+                    <div
+                      role="menu"
+                      className="glass-card animate-dropdown rounded-2xl p-2 shadow-2xl border border-white/15"
+                    >
+                      {/* Profile Summary Header */}
+                      <div className="rounded-xl bg-[#09090b]/80 p-3 mb-1.5 border border-white/10">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-xs font-bold text-white truncate">
+                            {session.name}
+                          </p>
+                          {readinessScore !== null && (
+                            <span className="rounded bg-emerald-500/15 border border-emerald-400/30 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+                              {readinessScore}% FIT
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                          {session.email}
+                        </p>
+                        <p className="font-mono text-[10px] text-amber-300/90 mt-1">
+                          {session.role || "Student"}
+                        </p>
+                      </div>
+
+                      {/* Profile Index Options */}
+                      <div className="space-y-0.5 text-xs">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setProfileMenuOpen(false);
+                            onOpenFavorites();
+                          }}
+                          className="w-full flex items-center justify-between rounded-xl px-3 py-2 text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-200 transition-colors cursor-pointer"
+                        >
+                          <span className="flex items-center gap-2.5">
+                            <Heart className="h-4 w-4 text-rose-400" />
+                            <span>My Favourites</span>
+                          </span>
+                          <span className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-zinc-200">
+                            {favoritesCount}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setProfileMenuOpen(false);
+                            onSelectTab("courses");
+                          }}
+                          className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-200 transition-colors cursor-pointer"
+                        >
+                          <BookOpen className="h-4 w-4 text-emerald-400" />
+                          <span>Free Courses & Notes</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setProfileMenuOpen(false);
+                            onSelectTab("profile");
+                          }}
+                          className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-200 transition-colors cursor-pointer"
+                        >
+                          <ScanSearch className="h-4 w-4 text-amber-300" />
+                          <span>Skill Diagnostics</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setProfileMenuOpen(false);
+                            onOpenSettings();
+                          }}
+                          className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-200 transition-colors cursor-pointer"
+                        >
+                          <Settings className="h-4 w-4 text-zinc-300" />
+                          <span>Settings & Preferences</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setProfileMenuOpen(false);
+                            onOpenApiModal();
+                          }}
+                          className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-200 transition-colors cursor-pointer"
+                        >
+                          <KeyRound className="h-4 w-4 text-emerald-300" />
+                          <span>Gemini API Status</span>
+                        </button>
+                      </div>
+
+                      <div className="mt-1.5 pt-1.5 border-t border-white/10">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setProfileMenuOpen(false);
+                            onLogout();
+                          }}
+                          className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/15 transition-colors cursor-pointer"
+                        >
+                          <LogOut className="h-4 w-4" />
+                          <span>Sign Out</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
         </div>
 
-        {/* Mobile Navigation Bar */}
+        {/* Mobile / Tablet Navigation Bar */}
         <nav
           aria-label="Mobile navigation"
-          className="flex md:hidden items-center gap-1 overflow-x-auto pb-2.5 pt-1"
+          className="flex lg:hidden items-center gap-1 overflow-x-auto pb-2.5 pt-1"
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;

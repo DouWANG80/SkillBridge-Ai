@@ -27,12 +27,14 @@ export default function RoadmapView({
   profile,
   analysis,
   roadmap,
+  favorites = [],
   isGenerating,
   roadmapError,
   onGenerateRoadmap,
   onToggleDayComplete,
   onToggleTaskComplete,
   onStartTargetedQuiz,
+  onToggleFavorite,
   onGoToProfile,
 }) {
   const [weekFilter, setWeekFilter] = useState("all");
@@ -304,11 +306,13 @@ export default function RoadmapView({
 
                       <div className="space-y-1">
                         <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-                          Free Video & Course
+                          Free Video & Study Notes
                         </p>
                         <FreeCoursePills
                           topic={dayItem.focusSkill || dayItem.title}
-                          limit={1}
+                          limit={2}
+                          favorites={favorites}
+                          onToggleFavorite={onToggleFavorite}
                         />
                       </div>
                     </div>

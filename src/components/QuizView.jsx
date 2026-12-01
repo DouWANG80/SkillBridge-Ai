@@ -21,8 +21,10 @@ export default function QuizView({
   analysis,
   roadmap,
   quizHistory,
+  favorites = [],
   initialTopic,
   onSaveQuizResult,
+  onToggleFavorite,
 }) {
   const [topic, setTopic] = useState(initialTopic || "");
   const [difficulty, setDifficulty] = useState(
@@ -243,16 +245,18 @@ export default function QuizView({
           <div className="flex items-center gap-2 text-xs text-zinc-300">
             <PlayCircle className="h-4 w-4 shrink-0 text-emerald-400" />
             <span>
-              Want a quick video refresher on{" "}
+              Free videos & notes for{" "}
               <span className="font-semibold text-white">
                 {topic.trim() || suggestedTopics[0] || "this topic"}
               </span>
-              ?
+              :
             </span>
           </div>
           <FreeCoursePills
             topic={topic.trim() || suggestedTopics[0] || "Web Development"}
             limit={2}
+            favorites={favorites}
+            onToggleFavorite={onToggleFavorite}
           />
         </div>
       </section>
@@ -467,11 +471,13 @@ export default function QuizView({
                       {!item.isCorrect && (
                         <div className="mt-2.5 pt-2 border-t border-white/10 space-y-1">
                           <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-                            Watch Free Video to Fix This Gap
+                            Free Video & Study Notes to Fix This Gap
                           </p>
                           <FreeCoursePills
                             topic={`${activeQuiz?.topic || ""} ${item.question || ""}`}
                             limit={2}
+                            favorites={favorites}
+                            onToggleFavorite={onToggleFavorite}
                           />
                         </div>
                       )}

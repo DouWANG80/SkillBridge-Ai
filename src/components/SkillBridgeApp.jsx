@@ -8,14 +8,17 @@ import {
   loadAppState,
   logoutSession,
   saveAppState,
+  updateSessionProfile,
 } from "@/lib/storage";
 import Navbar from "./Navbar";
 import AuthPortal from "./AuthPortal";
 import ApiSetupModal from "./ApiSetupModal";
+import SettingsModal from "./SettingsModal";
 import DashboardView from "./DashboardView";
 import ProfileAnalysisView from "./ProfileAnalysisView";
 import RoadmapView from "./RoadmapView";
 import QuizView from "./QuizView";
+import CoursesHubView from "./CoursesHubView";
 
 export default function SkillBridgeApp() {
   const [session, setSession] = useState(null);
@@ -23,11 +26,13 @@ export default function SkillBridgeApp() {
   const [hydrated, setHydrated] = useState(false);
 
   const [activeTab, setActiveTab] = useState("dashboard");
+  const [coursesHubMode, setCoursesHubMode] = useState("all");
   const [targetedQuizTopic, setTargetedQuizTopic] = useState("");
 
   const [apiHealth, setApiHealth] = useState(null);
   const [isCheckingHealth, setIsCheckingHealth] = useState(false);
   const [isApiModalOpen, setIsApiModalOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState("");
@@ -228,8 +233,59 @@ export default function SkillBridgeApp() {
     }));
   };
 
+  const handleToggleFavorite = (course) => {
+    if (!course?.url) return;
+    setAppState((prev) => {
+      const current = Array.isArray(prev.favorites) ? prev.favorites : [];
+      const exists = current.some((item) => item.url === course.url);
+      return {
+        ...prev,
+        favorites: exists
+          ? current.filter((item) => item.url !== course.url)
+          : [{ ...course, savedAt: new Date().toISOString() }, ...current],
+      };
+    });
+  };
+
+  const handleSaveSettings = ({
+    name,
+    role,
+    dailyHours,
+    experienceLevel,
+    learningFormat,
+  }) => {
+    const updatedSession = updateSessionProfile({ name, role });
+    if (updatedSession) {
+      setSession(updatedSession);
+    }
+    setAppState((prev) => ({
+      ...prev,
+      profile: {
+        ...prev.profile,
+        name: name || prev.profile.name,
+        dailyHours: Number(dailyHours) || prev.profile.dailyHours,
+        experienceLevel: experienceLevel || prev.profile.experienceLevel,
+      },
+      preferences: {
+        ...prev.preferences,
+        learningFormat: learningFormat || "both",
+      },
+    }));
+  };
+
   const handleSelectTab = (tabId) => {
+    if (tabId === "courses") {
+      setCoursesHubMode("all");
+    }
     setActiveTab(tabId);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleOpenFavorites = () => {
+    setCoursesHubMode("favorites");
+    setActiveTab("courses");
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -305,6 +361,10 @@ export default function SkillBridgeApp() {
     );
   }
 
+  const readinessScore = appState.analysis
+    ? Math.min(100, Number(appState.analysis.readinessScore) || 0)
+    : null;
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar
@@ -312,7 +372,10 @@ export default function SkillBridgeApp() {
         onSelectTab={handleSelectTab}
         apiHealth={apiHealth}
         onOpenApiModal={() => setIsApiModalOpen(true)}
-        onResetAll={handleResetAll}
+        onOpenSettings={() => setIsSettingsOpen(true)}
+        onOpenFavorites={handleOpenFavorites}
+        favoritesCount={appState.favorites?.length || 0}
+        readinessScore={readinessScore}
         session={session}
         onLogout={handleLogout}
       />
@@ -325,7 +388,9 @@ export default function SkillBridgeApp() {
               apiHealth={apiHealth}
               session={session}
               onNavigate={handleSelectTab}
+              onOpenFavorites={handleOpenFavorites}
               onStartTargetedQuiz={handleStartTargetedQuiz}
+              onToggleFavorite={handleToggleFavorite}
               onOpenApiModal={() => setIsApiModalOpen(true)}
               onLogout={handleLogout}
             />
@@ -335,12 +400,14 @@ export default function SkillBridgeApp() {
             <ProfileAnalysisView
               profile={appState.profile}
               analysis={appState.analysis}
+              favorites={appState.favorites}
               onUpdateProfile={handleUpdateProfile}
               onRunAnalysis={handleRunAnalysis}
               isAnalyzing={isAnalyzing}
               analysisError={analysisError}
               onGoToRoadmap={() => handleSelectTab("roadmap")}
               onStartTargetedQuiz={handleStartTargetedQuiz}
+              onToggleFavorite={handleToggleFavorite}
             />
           )}
 
@@ -349,12 +416,14 @@ export default function SkillBridgeApp() {
               profile={appState.profile}
               analysis={appState.analysis}
               roadmap={appState.roadmap}
+              favorites={appState.favorites}
               isGenerating={isGeneratingRoadmap}
               roadmapError={roadmapError}
               onGenerateRoadmap={handleGenerateRoadmap}
               onToggleDayComplete={handleToggleDayComplete}
               onToggleTaskComplete={handleToggleTaskComplete}
               onStartTargetedQuiz={handleStartTargetedQuiz}
+              onToggleFavorite={handleToggleFavorite}
               onGoToProfile={() => handleSelectTab("profile")}
             />
           )}
@@ -366,8 +435,22 @@ export default function SkillBridgeApp() {
               analysis={appState.analysis}
               roadmap={appState.roadmap}
               quizHistory={appState.quizHistory}
+              favorites={appState.favorites}
               initialTopic={targetedQuizTopic}
               onSaveQuizResult={handleSaveQuizResult}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          )}
+
+          {activeTab === "courses" && (
+            <CoursesHubView
+              key={coursesHubMode}
+              profile={appState.profile}
+              analysis={appState.analysis}
+              favorites={appState.favorites}
+              initialMode={coursesHubMode}
+              onToggleFavorite={handleToggleFavorite}
+              onNavigateDiagnostics={() => handleSelectTab("profile")}
             />
           )}
         </div>
@@ -383,6 +466,18 @@ export default function SkillBridgeApp() {
         apiHealth={apiHealth}
         isChecking={isCheckingHealth}
         onRecheck={checkApiHealth}
+      />
+
+      <SettingsModal
+        key={`${session.email}-${isSettingsOpen}`}
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        session={session}
+        profile={appState.profile}
+        preferences={appState.preferences}
+        onSaveSettings={handleSaveSettings}
+        onOpenApiModal={() => setIsApiModalOpen(true)}
+        onResetAll={handleResetAll}
       />
     </div>
   );
