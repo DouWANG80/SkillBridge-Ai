@@ -12,9 +12,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "SkillBridge AI | Personalized Skill-Gap & Learning Mentor",
+  title: "LearnPulse AI | Real-Time Skill Diagnostics & Career Mastery",
   description:
-    "Identify skill gaps, generate personalized 30-day learning roadmaps, and master concepts with Gemini AI-powered quizzes.",
+    "Diagnose skill gaps with Google Gemini, forge a personalized 30-day roadmap, and master concepts with adaptive AI quizzes and free video courses.",
 };
 
 export default function RootLayout({ children }) {
@@ -23,7 +23,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-grid-pattern selection:bg-cyan-400/30 selection:text-cyan-100">
+      <body className="min-h-full flex flex-col bg-grid-pattern selection:bg-emerald-500/30 selection:text-emerald-100">
         {children}
       </body>
     </html>

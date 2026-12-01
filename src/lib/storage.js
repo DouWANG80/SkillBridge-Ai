@@ -1,14 +1,14 @@
-// Client-side localStorage persistence, student accounts, and session helpers for SkillBridge AI.
+// Client-side localStorage persistence, student accounts, and session helpers for LearnPulse AI.
 // Note: We NEVER store fake AI responses here — only user accounts, profile inputs,
 // real Gemini-generated results saved from API calls, and user progress.
 
-export const STORAGE_KEY = "skillbridge_ai_state_v1";
-export const ACCOUNTS_KEY = "skillbridge_accounts_v1";
-export const SESSION_KEY = "skillbridge_session_v1";
+export const STORAGE_KEY = "learnpulse_ai_state_v1";
+export const ACCOUNTS_KEY = "learnpulse_accounts_v1";
+export const SESSION_KEY = "learnpulse_session_v1";
 
 export const DEMO_ACCOUNT = {
   name: "Aarav Sharma",
-  email: "demo@skillbridge.ai",
+  email: "demo@learnpulse.ai",
   role: "Computer Science Student",
   isDemo: true,
 };
@@ -250,7 +250,7 @@ export function saveAppState(nextState, userEmail) {
       JSON.stringify(payload)
     );
   } catch (err) {
-    console.error("Failed to save SkillBridge state to localStorage:", err);
+    console.error("Failed to save LearnPulse state to localStorage:", err);
   }
 }
 
@@ -259,6 +259,6 @@ export function clearAppState(userEmail) {
   try {
     window.localStorage.removeItem(stateKeyForUser(userEmail));
   } catch (err) {
-    console.error("Failed to clear SkillBridge state:", err);
+    console.error("Failed to clear LearnPulse state:", err);
   }
 }

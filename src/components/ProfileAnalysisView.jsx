@@ -100,24 +100,28 @@ export default function ProfileAnalysisView({
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h1 className="text-xl font-bold text-white">Student Profile</h1>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Tell Gemini where you are today and where you want to go.
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
+                STEP 01 • PROFILE INPUT
+              </span>
+              <h1 className="text-xl font-bold text-white mt-0.5">
+                Student Skill Diagnostics
+              </h1>
+              <p className="text-xs text-zinc-400 mt-0.5">
+                Benchmark your current stack against real industry role requirements.
               </p>
             </div>
             <button
               type="button"
               onClick={handleLoadSample}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1.5 text-xs font-medium text-cyan-200 hover:bg-cyan-500/20 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-amber-500/10 px-2.5 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-500/20 transition-colors cursor-pointer shrink-0"
             >
               <Wand2 className="h-3.5 w-3.5" />
               Fill Sample
             </button>
           </div>
 
-          {/* Name */}
           <div className="space-y-1.5">
-            <label htmlFor="student-name" className="text-xs font-medium text-slate-300">
+            <label htmlFor="student-name" className="text-xs font-medium text-zinc-300">
               Your Name
             </label>
             <input
@@ -128,13 +132,12 @@ export default function ProfileAnalysisView({
                 onUpdateProfile({ ...profile, name: e.target.value })
               }
               placeholder="e.g. Priya Patel"
-              className="w-full rounded-xl border border-white/10 bg-[#060918]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#09090b]/90 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-400/60 focus:outline-none"
             />
           </div>
 
-          {/* Career Goal */}
           <div className="space-y-1.5">
-            <label htmlFor="career-goal" className="text-xs font-medium text-slate-300">
+            <label htmlFor="career-goal" className="text-xs font-medium text-zinc-300">
               Target Career Goal <span className="text-rose-400">*</span>
             </label>
             <input
@@ -146,7 +149,7 @@ export default function ProfileAnalysisView({
                 onUpdateProfile({ ...profile, careerGoal: e.target.value })
               }
               placeholder="e.g. Full-Stack AI Engineer"
-              className="w-full rounded-xl border border-white/10 bg-[#060918]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#09090b]/90 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-400/60 focus:outline-none"
             />
             <div className="flex flex-wrap gap-1.5 pt-1">
               {CAREER_PRESETS.map((goal) => (
@@ -158,8 +161,8 @@ export default function ProfileAnalysisView({
                   }
                   className={`rounded-full px-2.5 py-1 text-[11px] transition-colors cursor-pointer border ${
                     profile.careerGoal === goal
-                      ? "border-cyan-400/50 bg-cyan-500/20 text-cyan-200"
-                      : "border-white/10 bg-white/[0.04] text-slate-400 hover:text-white"
+                      ? "border-emerald-400/50 bg-emerald-500/20 text-emerald-200"
+                      : "border-white/10 bg-white/[0.04] text-zinc-400 hover:text-white"
                   }`}
                 >
                   {goal}
@@ -168,9 +171,8 @@ export default function ProfileAnalysisView({
             </div>
           </div>
 
-          {/* Current Skills */}
           <div className="space-y-2">
-            <label htmlFor="skill-input" className="text-xs font-medium text-slate-300">
+            <label htmlFor="skill-input" className="text-xs font-medium text-zinc-300">
               Current Skills <span className="text-rose-400">*</span>
             </label>
             <div className="flex gap-2">
@@ -186,7 +188,7 @@ export default function ProfileAnalysisView({
                   }
                 }}
                 placeholder="Type a skill & press Enter (e.g. Python)"
-                className="flex-1 rounded-xl border border-white/10 bg-[#060918]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+                className="flex-1 rounded-xl border border-white/10 bg-[#09090b]/90 px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-400/60 focus:outline-none"
               />
               <button
                 type="button"
@@ -198,20 +200,19 @@ export default function ProfileAnalysisView({
               </button>
             </div>
 
-            {/* Active Skill Tags */}
             {profile.currentSkills.length > 0 ? (
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {profile.currentSkills.map((skill) => (
                   <span
                     key={skill}
-                    className="inline-flex items-center gap-1 rounded-lg border border-purple-400/35 bg-purple-500/15 px-2.5 py-1 text-xs font-medium text-purple-100"
+                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-100"
                   >
                     {skill}
                     <button
                       type="button"
                       onClick={() => removeSkill(skill)}
                       aria-label={`Remove ${skill}`}
-                      className="text-purple-300 hover:text-white cursor-pointer"
+                      className="text-emerald-300 hover:text-white cursor-pointer"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -224,9 +225,8 @@ export default function ProfileAnalysisView({
               </p>
             )}
 
-            {/* Quick-add chips */}
             <div className="pt-1">
-              <p className="text-[11px] text-slate-400 mb-1.5">Quick add:</p>
+              <p className="text-[11px] text-zinc-400 mb-1.5">Quick add:</p>
               <div className="flex flex-wrap gap-1.5">
                 {QUICK_SKILLS.filter(
                   (qs) =>
@@ -240,7 +240,7 @@ export default function ProfileAnalysisView({
                       key={qs}
                       type="button"
                       onClick={() => addSkill(qs)}
-                      className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200 transition-colors cursor-pointer"
+                      className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-zinc-300 hover:border-emerald-400/40 hover:text-emerald-200 transition-colors cursor-pointer"
                     >
                       + {qs}
                     </button>
@@ -249,10 +249,9 @@ export default function ProfileAnalysisView({
             </div>
           </div>
 
-          {/* Experience Level & Daily Study Hours */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="exp-level" className="text-xs font-medium text-slate-300">
+              <label htmlFor="exp-level" className="text-xs font-medium text-zinc-300">
                 Experience Level
               </label>
               <select
@@ -261,7 +260,7 @@ export default function ProfileAnalysisView({
                 onChange={(e) =>
                   onUpdateProfile({ ...profile, experienceLevel: e.target.value })
                 }
-                className="w-full rounded-xl border border-white/10 bg-[#060918]/90 px-3 py-2.5 text-sm text-white focus:border-cyan-400/60 focus:outline-none"
+                className="w-full rounded-xl border border-white/10 bg-[#09090b]/95 px-3 py-2.5 text-sm text-white focus:border-emerald-400/60 focus:outline-none"
               >
                 <option value="Beginner">Beginner</option>
                 <option value="Intermediate">Intermediate</option>
@@ -271,10 +270,10 @@ export default function ProfileAnalysisView({
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label htmlFor="daily-hours" className="text-xs font-medium text-slate-300">
+                <label htmlFor="daily-hours" className="text-xs font-medium text-zinc-300">
                   Daily Study Hours
                 </label>
-                <span className="text-xs font-bold text-cyan-300">
+                <span className="font-mono text-xs font-bold text-emerald-300">
                   {profile.dailyHours} hrs/day
                 </span>
               </div>
@@ -291,14 +290,13 @@ export default function ProfileAnalysisView({
                     dailyHours: parseFloat(e.target.value),
                   })
                 }
-                className="w-full accent-cyan-400 mt-2 cursor-pointer"
+                className="w-full accent-emerald-400 mt-2 cursor-pointer"
               />
             </div>
           </div>
 
-          {/* Notes */}
           <div className="space-y-1.5">
-            <label htmlFor="student-notes" className="text-xs font-medium text-slate-300">
+            <label htmlFor="student-notes" className="text-xs font-medium text-zinc-300">
               Background / Learning Context (Optional)
             </label>
             <textarea
@@ -309,14 +307,14 @@ export default function ProfileAnalysisView({
                 onUpdateProfile({ ...profile, notes: e.target.value })
               }
               placeholder="e.g. Preparing for campus placements in 6 weeks..."
-              className="w-full rounded-xl border border-white/10 bg-[#060918]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#09090b]/90 px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-400/60 focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={!canAnalyze}
-            className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-500/25 hover:opacity-95 disabled:opacity-45 disabled:cursor-not-allowed transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-5 py-3 text-sm font-bold text-zinc-950 shadow-lg shadow-emerald-500/20 hover:opacity-95 disabled:opacity-45 disabled:cursor-not-allowed transition-all cursor-pointer"
           >
             {isAnalyzing ? (
               <>
@@ -326,7 +324,7 @@ export default function ProfileAnalysisView({
             ) : (
               <>
                 <Sparkles className="h-4 w-4" />
-                Run Real Gemini Skill-Gap Analysis
+                Run Real Gemini Skill-Gap Audit
               </>
             )}
           </button>
@@ -339,7 +337,7 @@ export default function ProfileAnalysisView({
               <div className="flex items-start gap-3">
                 <AlertTriangle className="h-5 w-5 shrink-0 text-rose-400 mt-0.5" />
                 <div>
-                  <p className="font-semibold">Gemini Analysis Error</p>
+                  <p className="font-semibold">Gemini Diagnostics Error</p>
                   <p className="mt-1 text-xs text-rose-200/90 leading-relaxed">
                     {analysisError}
                   </p>
@@ -351,14 +349,14 @@ export default function ProfileAnalysisView({
           {isAnalyzing && (
             <div className="glass-card rounded-3xl p-8 space-y-5">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
                   <Brain className="h-5 w-5 animate-pulse" />
                 </div>
                 <div>
                   <h2 className="text-base font-bold text-white">
-                    Gemini is benchmarking your profile...
+                    LearnPulse AI is benchmarking your profile...
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-zinc-400">
                     Comparing your {profile.currentSkills.length} skills against{" "}
                     {profile.careerGoal || "target role"} requirements.
                   </p>
@@ -377,23 +375,22 @@ export default function ProfileAnalysisView({
 
           {!isAnalyzing && !analysis && !analysisError && (
             <div className="glass-card rounded-3xl p-10 text-center space-y-4">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-500/15 border border-purple-400/30 text-purple-300">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
                 <Target className="h-7 w-7" />
               </div>
               <h2 className="text-lg font-bold text-white">
                 Ready for Your AI Skill Audit
               </h2>
-              <p className="mx-auto max-w-md text-sm text-slate-400 leading-relaxed">
+              <p className="mx-auto max-w-md text-sm text-zinc-400 leading-relaxed">
                 Complete your profile on the left (or click{" "}
-                <span className="text-cyan-300 font-medium">Fill Sample</span>) and run
-                Gemini Skill-Gap Analysis to see real strengths, weaknesses, and prioritized missing skills.
+                <span className="text-amber-300 font-medium">Fill Sample</span>) and run
+                Gemini Skill-Gap Audit to get strengths, gaps, and free video course matches.
               </p>
             </div>
           )}
 
           {!isAnalyzing && analysis && (
             <div className="space-y-5">
-              {/* Readiness & Executive Summary */}
               <div className="glass-card rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-6">
                 <div className="shrink-0">
                   <ReadinessRing score={analysis.readinessScore} label="Match" />
@@ -401,22 +398,22 @@ export default function ProfileAnalysisView({
                 <div className="flex-1 space-y-3 text-center sm:text-left">
                   <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2">
                     <h2 className="text-lg font-bold text-white">
-                      Skill-Gap Report: {profile.careerGoal}
+                      Diagnostic Report: {profile.careerGoal}
                     </h2>
-                    <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] text-cyan-300">
+                    <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
                       {analysis.modelUsed || "Gemini AI"}
                     </span>
                   </div>
-                  <p className="text-sm text-slate-300 leading-relaxed">
+                  <p className="text-sm text-zinc-300 leading-relaxed">
                     {analysis.summary}
                   </p>
                   <div className="pt-1 flex flex-wrap justify-center sm:justify-start gap-2.5">
                     <button
                       type="button"
                       onClick={onGoToRoadmap}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 px-4 py-2 text-xs font-semibold text-white hover:opacity-95 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-4 py-2 text-xs font-bold text-zinc-950 hover:opacity-95 cursor-pointer"
                     >
-                      Generate 30-Day Roadmap
+                      Generate 30-Day Sprint
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -440,16 +437,10 @@ export default function ProfileAnalysisView({
                           {item.skill || item}
                         </p>
                         {item.detail && (
-                          <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+                          <p className="mt-1 text-xs text-zinc-300 leading-relaxed">
                             {item.detail}
                           </p>
                         )}
-                        <div className="mt-2.5">
-                          <FreeCoursePills
-                            topic={item.skill || String(item)}
-                            limit={1}
-                          />
-                        </div>
                       </div>
                     ))}
                   </div>
@@ -475,13 +466,13 @@ export default function ProfileAnalysisView({
                             onClick={() =>
                               onStartTargetedQuiz(item.skill || String(item))
                             }
-                            className="text-[11px] font-medium text-cyan-300 hover:text-cyan-200 cursor-pointer"
+                            className="text-[11px] font-medium text-emerald-300 hover:text-emerald-200 cursor-pointer"
                           >
                             Quiz →
                           </button>
                         </div>
                         {item.detail && (
-                          <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+                          <p className="mt-1 text-xs text-zinc-300 leading-relaxed">
                             {item.detail}
                           </p>
                         )}
@@ -499,8 +490,8 @@ export default function ProfileAnalysisView({
 
               {/* Missing Skills */}
               <div className="glass-card rounded-2xl p-5 space-y-3">
-                <h3 className="text-sm font-semibold text-cyan-300">
-                  Missing Skills to Bridge the Gap
+                <h3 className="text-sm font-semibold text-emerald-300">
+                  Missing Skills & Free Video Courses
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {(analysis.missingSkills || []).map((gap, idx) => {
@@ -510,11 +501,11 @@ export default function ProfileAnalysisView({
                         ? "border-rose-400/40 bg-rose-500/15 text-rose-200"
                         : priority === "medium"
                           ? "border-amber-400/40 bg-amber-500/15 text-amber-200"
-                          : "border-cyan-400/40 bg-cyan-500/15 text-cyan-200";
+                          : "border-emerald-400/40 bg-emerald-500/15 text-emerald-200";
                     return (
                       <div
                         key={idx}
-                        className="rounded-xl border border-white/10 bg-white/[0.03] p-4 flex flex-col justify-between gap-3"
+                        className="rounded-xl border border-white/10 bg-zinc-900/75 p-4 flex flex-col justify-between gap-3"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
@@ -522,18 +513,18 @@ export default function ProfileAnalysisView({
                               {gap.skill}
                             </p>
                             <span
-                              className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase ${badgeClass}`}
+                              className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${badgeClass}`}
                             >
                               {gap.priority || "High"}
                             </span>
                           </div>
-                          <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                          <p className="mt-1.5 text-xs text-zinc-300 leading-relaxed">
                             {gap.reason}
                           </p>
                         </div>
                         <div className="space-y-2">
                           <div className="space-y-1">
-                            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
                               Free Video Courses
                             </p>
                             <FreeCoursePills topic={gap.skill} limit={2} />
@@ -541,7 +532,7 @@ export default function ProfileAnalysisView({
                           <button
                             type="button"
                             onClick={() => onStartTargetedQuiz(gap.skill)}
-                            className="self-start rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold text-cyan-200 hover:bg-cyan-500/20 transition-colors cursor-pointer"
+                            className="self-start rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-200 hover:bg-emerald-500/20 transition-colors cursor-pointer"
                           >
                             Practice with AI Quiz →
                           </button>

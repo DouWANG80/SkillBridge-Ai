@@ -18,9 +18,9 @@ export function FreeCoursePills({ topic, limit = 2 }) {
           href={course.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-purple-400/25 bg-purple-500/10 px-2.5 py-1 text-[11px] font-medium text-purple-100 hover:border-cyan-400/45 hover:bg-cyan-500/15 hover:text-cyan-100 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-100 hover:border-amber-400/45 hover:bg-amber-500/15 hover:text-amber-100 transition-colors"
         >
-          <PlayCircle className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+          <PlayCircle className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
           <span className="truncate max-w-[200px]">{course.title}</span>
           <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
         </a>

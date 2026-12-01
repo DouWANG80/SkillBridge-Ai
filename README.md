@@ -1,30 +1,30 @@
-# SkillBridge AI
+# LearnPulse AI
 
-**SkillBridge AI** is a modern, AI-powered career mentor built for Education & Skill Development. It helps students sign in to their personal learning portal, identify skill gaps against their target career role, follow a personalized 30-day learning roadmap, and master weak concepts through Gemini-evaluated quizzes.
+**LearnPulse AI** is an Obsidian-themed, AI-powered career diagnostics and learning sprint platform built for Education & Skill Development. It helps students sign in to their personal learning portal, diagnose skill gaps against their target career role, follow a personalized 30-day sprint roadmap, watch free video courses, and master weak concepts through Gemini-evaluated quizzes.
 
 ## Features
 
 1. **Student Login & Portal Dashboard (`AuthPortal`)**:
-   - Sign in, create a student account, or launch a 1-click **Demo Student Login** (`demo@skillbridge.ai` / `demo1234`).
-   - Isolates each student's profile, Gemini skill-gap analysis, roadmap progress, and quiz scores in `localStorage`.
-2. **Student Profile & Real Gemini Skill-Gap Analysis (`/api/analyze-skills`)**:
+   - Sign in, create a student account, or launch a 1-click **Demo Student Login** (`demo@learnpulse.ai` / `demo1234`).
+   - Isolates each student's profile, Gemini diagnostics, sprint progress, and quiz history in `localStorage`.
+2. **Student Profile & Real Gemini Skill Diagnostics (`/api/analyze-skills`)**:
    - Log your current skills, target career goal, experience level, and daily study hours.
-   - Google Gemini benchmarks your profile and returns a readiness score, strengths, weaknesses, prioritized missing skills, and 6-axis competency radar data.
-3. **Personalized 30-Day Learning Roadmap (`/api/generate-roadmap`)**:
-   - Generates a structured 4-week, 30-day study plan sized to your daily study hours.
-   - Track progress with interactive task checkboxes, day completion toggles, week/status filters, and 1-click topic quizzes.
+   - Google Gemini benchmarks your profile and returns a readiness index, strengths, weaknesses, prioritized missing skills, and 6-axis competency radar data.
+3. **Personalized 30-Day Learning Sprint (`/api/generate-roadmap`)**:
+   - Generates a structured 4-week, 30-day study sprint sized to your daily study hours.
+   - Track progress with interactive task checkboxes, day completion toggles, week/status filters, free video links, and 1-click topic quizzes.
 4. **AI Quiz Lab & Mistake Mentor (`/api/quiz/generate`, `/api/quiz/evaluate`)**:
    - Generates fresh multiple-choice questions tailored to your gap skills or any custom topic.
-   - Evaluates your answers with Gemini and explains *why* mistakes happened along with study tips.
+   - Evaluates your answers with Gemini, explains misconceptions with study tips, and links free video courses for missed questions.
 5. **Free Video Courses & Interactive Resources (`src/lib/freeCourses.js`)**:
-   - Pairs every missing skill, roadmap day, quiz topic, and incorrect quiz answer with verified free video courses and interactive tracks (Harvard CS50, freeCodeCamp, Next.js Learn, React Learn, Kaggle, SQLBolt).
-6. **Progress Dashboard**:
-   - Displays readiness gauge, competency radar chart, quiz score trends, weekly execution bars, and dynamic next-step recommendations.
+   - Pairs missing skills, sprint days, quiz topics, and missed answers with verified free video courses and interactive tracks (Harvard CS50, freeCodeCamp, Next.js Learn, React Learn, Kaggle, SQLBolt).
+6. **Bento Telemetry Dashboard**:
+   - Displays role readiness index, competency radar chart, quiz accuracy trends, weekly sprint bars, next best actions, and recommended free video courses.
 
 ## Tech Stack
 
 - **Framework**: Next.js (App Router, JavaScript) + React
-- **Styling**: Tailwind CSS (dark navy, purple, and cyan SaaS theme)
+- **Styling**: Tailwind CSS (Obsidian Carbon `#09090b`, Emerald `#10b981`, & Amber `#f59e0b` bento theme)
 - **AI**: Google Gemini API via `@google/genai` (server-side API routes only)
 - **Deployment**: GitHub + Vercel (`vercel.json` configured for Next.js)
 
@@ -52,12 +52,12 @@
 1. Push to GitHub:
    ```bash
    git add .
-   git commit -m "Update SkillBridge AI"
+   git commit -m "Rebrand to LearnPulse AI with Obsidian Emerald bento UI"
    git push origin main
    ```
 
-2. Go to [vercel.com/new](https://vercel.com/new) → import your `SkillBridge-Ai` GitHub repository.
+2. Go to [vercel.com/new](https://vercel.com/new) → import your GitHub repository.
 3. Under **Environment Variables**, add:
    - **Name**: `GEMINI_API_KEY`
    - **Value**: your Gemini API key
-4. Click **Deploy**. Vercel reads [vercel.json](./vercel.json) and deploys both the Next.js frontend and `/api/*` backend routes automatically (future pushes to `main` redeploy automatically).
+4. Click **Deploy**. Vercel reads [vercel.json](./vercel.json) and deploys both the Next.js frontend and `/api/*` backend routes automatically.

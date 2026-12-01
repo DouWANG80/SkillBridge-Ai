@@ -111,7 +111,7 @@ export async function POST(request) {
       );
     }
 
-    const prompt = `You are an expert technical career mentor and curriculum architect for SkillBridge AI.
+    const prompt = `You are an expert technical career mentor and curriculum architect for LearnPulse AI.
 Analyze this student's profile honestly and constructively against real-world industry expectations for their target role.
 
 Student Name: ${profile.name || "Student"}

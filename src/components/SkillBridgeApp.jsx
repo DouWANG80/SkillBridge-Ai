@@ -279,8 +279,8 @@ export default function SkillBridgeApp() {
   if (!hydrated) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="glass-card rounded-2xl px-6 py-4 text-sm text-slate-300">
-          Loading SkillBridge AI...
+        <div className="glass-card rounded-2xl px-6 py-4 font-mono text-xs text-zinc-300">
+          Loading LearnPulse AI...
         </div>
       </div>
     );
@@ -373,8 +373,8 @@ export default function SkillBridgeApp() {
         </div>
       </main>
 
-      <footer className="border-t border-white/10 bg-[#060918]/70 py-4 text-center text-xs text-slate-400">
-        SkillBridge AI • Education & Skill Development Hackathon • Built with Next.js, Tailwind CSS & Google Gemini
+      <footer className="border-t border-white/10 bg-[#09090b]/80 py-4 text-center text-xs text-zinc-500">
+        LearnPulse AI • Education & Skill Development Hackathon • Built with Next.js, Tailwind CSS & Google Gemini
       </footer>
 
       <ApiSetupModal

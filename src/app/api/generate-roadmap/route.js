@@ -84,7 +84,7 @@ export async function POST(request) {
       ? analysis.weaknesses.map((w) => w.skill || w).join(", ")
       : "General foundational depth";
 
-    const prompt = `You are a senior technical curriculum designer for SkillBridge AI.
+    const prompt = `You are a senior technical curriculum designer for LearnPulse AI.
 Build a practical, day-by-day 30-day learning roadmap tailored to this student.
 
 Target Career Goal: ${careerGoal}
