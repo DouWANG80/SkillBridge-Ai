@@ -10,6 +10,7 @@ import {
   RotateCcw,
   CheckCircle2,
   AlertTriangle,
+  LogOut,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -25,8 +26,16 @@ export default function Navbar({
   apiHealth,
   onOpenApiModal,
   onResetAll,
+  session,
+  onLogout,
 }) {
   const isConnected = apiHealth?.configured === true;
+  const initials = (session?.name || "S")
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060918]/80 backdrop-blur-xl">
@@ -120,8 +129,38 @@ export default function Navbar({
               className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/[0.09] hover:text-white transition-colors cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden lg:inline">Reset</span>
+              <span className="hidden xl:inline">Reset</span>
             </button>
+
+            {session && (
+              <div className="flex items-center gap-1.5 pl-1 border-l border-white/10">
+                <div
+                  title={`${session.name} (${session.email})`}
+                  className="hidden sm:flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs"
+                >
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-cyan-400 text-[10px] font-bold text-white">
+                    {initials}
+                  </span>
+                  <span className="max-w-[90px] truncate font-medium text-slate-200">
+                    {session.name.split(" ")[0]}
+                  </span>
+                  {session.isDemo && (
+                    <span className="rounded bg-purple-500/20 px-1 py-0.5 text-[9px] font-semibold uppercase text-purple-200">
+                      Demo
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  title="Sign out"
+                  className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-rose-400/40 hover:bg-rose-500/15 hover:text-rose-200 transition-colors cursor-pointer"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  <span className="hidden lg:inline">Sign Out</span>
+                </button>
+              </div>
+            )}
           </div>
         </div>
 

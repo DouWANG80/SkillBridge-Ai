@@ -11,6 +11,8 @@ import {
   Target,
   TrendingUp,
   AlertCircle,
+  ShieldCheck,
+  LogOut,
 } from "lucide-react";
 import {
   QuizTrendChart,
@@ -22,9 +24,11 @@ import {
 export default function DashboardView({
   appState,
   apiHealth,
+  session,
   onNavigate,
   onStartTargetedQuiz,
   onOpenApiModal,
+  onLogout,
 }) {
   const { profile, analysis, roadmap, quizHistory } = appState;
 
@@ -89,13 +93,30 @@ export default function DashboardView({
 
         <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              Powered by Google Gemini AI
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+                <Sparkles className="h-3.5 w-3.5" />
+                Powered by Google Gemini AI
+              </div>
+              {session && (
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-200">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>{session.email}</span>
+                  <span className="text-emerald-400/70">•</span>
+                  <button
+                    type="button"
+                    onClick={onLogout}
+                    className="inline-flex items-center gap-1 text-emerald-200 hover:text-white underline underline-offset-2 cursor-pointer"
+                  >
+                    <LogOut className="h-3 w-3" />
+                    Switch
+                  </button>
+                </div>
+              )}
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              {profile.name
-                ? `Welcome back, ${profile.name}`
+              {profile.name || session?.name
+                ? `Welcome back, ${profile.name || session?.name}`
                 : "Bridge the gap from student to job-ready."}
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">

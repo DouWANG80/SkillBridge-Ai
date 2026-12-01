@@ -3,11 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   clearAppState,
+  getCurrentSession,
   INITIAL_STATE,
   loadAppState,
+  logoutSession,
   saveAppState,
 } from "@/lib/storage";
 import Navbar from "./Navbar";
+import AuthPortal from "./AuthPortal";
 import ApiSetupModal from "./ApiSetupModal";
 import DashboardView from "./DashboardView";
 import ProfileAnalysisView from "./ProfileAnalysisView";
@@ -15,6 +18,7 @@ import RoadmapView from "./RoadmapView";
 import QuizView from "./QuizView";
 
 export default function SkillBridgeApp() {
+  const [session, setSession] = useState(null);
   const [appState, setAppState] = useState(INITIAL_STATE);
   const [hydrated, setHydrated] = useState(false);
 
@@ -31,12 +35,16 @@ export default function SkillBridgeApp() {
   const [isGeneratingRoadmap, setIsGeneratingRoadmap] = useState(false);
   const [roadmapError, setRoadmapError] = useState("");
 
-  // Load saved progress from localStorage after mount without triggering sync setState-in-effect
+  // Load saved session and per-user progress from localStorage after mount
   useEffect(() => {
     let active = true;
     Promise.resolve().then(() => {
       if (!active) return;
-      setAppState(loadAppState());
+      const savedSession = getCurrentSession();
+      setSession(savedSession);
+      if (savedSession?.email) {
+        setAppState(loadAppState(savedSession.email));
+      }
       setHydrated(true);
     });
     return () => {
@@ -44,11 +52,11 @@ export default function SkillBridgeApp() {
     };
   }, []);
 
-  // Save state changes to localStorage
+  // Save state changes to localStorage scoped to the signed-in student
   useEffect(() => {
-    if (!hydrated) return;
-    saveAppState(appState);
-  }, [appState, hydrated]);
+    if (!hydrated || !session?.email) return;
+    saveAppState(appState, session.email);
+  }, [appState, hydrated, session]);
 
   const checkApiHealth = useCallback(async () => {
     setIsCheckingHealth(true);
@@ -225,14 +233,70 @@ export default function SkillBridgeApp() {
     setActiveTab("quiz");
   };
 
-  const handleResetAll = () => {
-    clearAppState();
+  const handleAuthenticated = (nextSession) => {
+    setSession(nextSession);
+    setAppState(loadAppState(nextSession.email));
+    setAnalysisError("");
+    setRoadmapError("");
+    setTargetedQuizTopic("");
+    setActiveTab("dashboard");
+  };
+
+  const handleLogout = () => {
+    logoutSession();
+    setSession(null);
     setAppState(INITIAL_STATE);
     setAnalysisError("");
     setRoadmapError("");
     setTargetedQuizTopic("");
     setActiveTab("dashboard");
   };
+
+  const handleResetAll = () => {
+    if (session?.email) {
+      clearAppState(session.email);
+    }
+    setAppState({
+      ...INITIAL_STATE,
+      profile: {
+        ...INITIAL_STATE.profile,
+        name: session?.name || "",
+      },
+    });
+    setAnalysisError("");
+    setRoadmapError("");
+    setTargetedQuizTopic("");
+    setActiveTab("dashboard");
+  };
+
+  if (!hydrated) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="glass-card rounded-2xl px-6 py-4 text-sm text-slate-300">
+          Loading SkillBridge AI...
+        </div>
+      </div>
+    );
+  }
+
+  if (!session) {
+    return (
+      <>
+        <AuthPortal
+          apiHealth={apiHealth}
+          onAuthenticated={handleAuthenticated}
+          onOpenApiModal={() => setIsApiModalOpen(true)}
+        />
+        <ApiSetupModal
+          isOpen={isApiModalOpen}
+          onClose={() => setIsApiModalOpen(false)}
+          apiHealth={apiHealth}
+          isChecking={isCheckingHealth}
+          onRecheck={checkApiHealth}
+        />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -242,6 +306,8 @@ export default function SkillBridgeApp() {
         apiHealth={apiHealth}
         onOpenApiModal={() => setIsApiModalOpen(true)}
         onResetAll={handleResetAll}
+        session={session}
+        onLogout={handleLogout}
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -249,9 +315,11 @@ export default function SkillBridgeApp() {
           <DashboardView
             appState={appState}
             apiHealth={apiHealth}
+            session={session}
             onNavigate={setActiveTab}
             onStartTargetedQuiz={handleStartTargetedQuiz}
             onOpenApiModal={() => setIsApiModalOpen(true)}
+            onLogout={handleLogout}
           />
         )}
 
